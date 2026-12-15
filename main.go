@@ -7,6 +7,7 @@ import (
 	"os"
 
 	"github.com/eomecon/sift/internal/rewrite"
+	"github.com/eomecon/sift/internal/version"
 )
 
 func main() {
@@ -27,6 +28,9 @@ func run(args []string) error {
 	switch args[0] {
 	case "rewrite":
 		return runRewrite(args[1:])
+	case "version":
+		fmt.Println("sift " + version.Version)
+		return nil
 	case "-h", "--help", "help":
 		usage(os.Stdout)
 		return nil
@@ -65,6 +69,7 @@ func usage(w *os.File) {
 
 用法:
   sift rewrite --mailmap <file> [--mailmap <file> ...] [--force]
+  sift version
 
 改写提交的 author、committer 和附注标签的 tagger，其余内容不变。
 会重写历史，旧提交哈希失效。建议先单独克隆一份再运行。
