@@ -2,6 +2,43 @@
 
 按 mailmap 改写 Git 历史里的作者身份。只做这一件事。
 
+## 安装
+
+macOS / Linux：
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/eomecon/sift/main/scripts/install.sh | sh
+```
+
+Windows（PowerShell）：
+
+```powershell
+irm https://raw.githubusercontent.com/eomecon/sift/main/scripts/install.ps1 | iex
+```
+
+脚本下载对应平台的压缩包，先用 release 的 `checksums.txt` 校验 sha256，通过才解包安装。Unix 默认装到 `/usr/local/bin`（不可写时退到 `~/.local/bin`），Windows 默认装到 `%LOCALAPPDATA%\sift\bin` 并写进用户 PATH。
+
+指定版本：
+
+```sh
+# Unix
+curl -fsSL https://raw.githubusercontent.com/eomecon/sift/main/scripts/install.sh | sh -s -- v0.1.0
+# 也可以用环境变量：SIFT_VERSION=v0.1.0；换目录用 SIFT_INSTALL_DIR
+```
+
+```powershell
+# Windows
+$env:SIFT_VERSION = "v0.1.0"; irm https://raw.githubusercontent.com/eomecon/sift/main/scripts/install.ps1 | iex
+```
+
+用 Go 从源码安装（版本号是占位值 `0.0.0-dev`，因为 `go install` 不做 ldflags 注入）：
+
+```sh
+go install github.com/eomecon/sift@latest
+```
+
+> 安装地址目前指向 GitHub raw。官网 `eomecon.com` 的安装页和下载镜像还没接上，接上之后会换成官网地址。
+
 ## 先克隆一份再跑
 
 改写会重写历史，旧提交哈希全部失效。请先单独克隆一份，在克隆里跑：
