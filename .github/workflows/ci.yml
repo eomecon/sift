@@ -1,0 +1,45 @@
+name: ci
+
+# 只跑确定的那层：build / vet / test / gofmt，外加一次 Windows 交叉编译。
+# 这些和本地 `make check` 是一回事，本地先过一遍就不必等 CI。
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+# CI 只读仓库内容。
+permissions:
+  contents: read
+
+jobs:
+  windows-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Cross-compile for Windows
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: "0"
+        run: go build -o /tmp/sift.exe .
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build
+        run: go build ./...
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test ./...
+      # gofmt -l 列出需要格式化的文件；有输出就说明没格式化。
+      - name: Gofmt
+        run: test -z "$(gofmt -l $(find . -name '*.go' -not -path './.git/*'))"
