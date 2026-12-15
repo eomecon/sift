@@ -289,3 +289,16 @@ func TestRewriteCommandDropsSignatures(t *testing.T) {
 		t.Errorf("message changed:\n%s", obj)
 	}
 }
+
+func TestVersionCommand(t *testing.T) {
+	stdout, stderr, err := sift(t, t.TempDir(), "version")
+	if err != nil {
+		t.Fatalf("sift version: %v\n%s", err, stderr)
+	}
+	if !strings.HasPrefix(stdout, "sift ") {
+		t.Errorf("version output = %q, want a \"sift <version>\" line", stdout)
+	}
+	if strings.TrimSpace(strings.TrimPrefix(stdout, "sift ")) == "" {
+		t.Errorf("version output carries no version: %q", stdout)
+	}
+}

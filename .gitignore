@@ -1,0 +1,7 @@
+# 本地构建产物
+/sift
+/sift.exe
+/dist
+
+# macOS
+.DS_Store
