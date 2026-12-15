@@ -10,7 +10,7 @@ GOBIN   := ./$(BIN)
 
 # 版本取最近的 tag；没有 tag 时退化成提交哈希，工作区有未提交修改就带 dirty 后缀。
 # 去掉前导 v，`sift version` 输出的是裸版本号（0.1.0 而不是 v0.1.0）。
-# 第二次赋值对命令行传入的 VERSION 也生效，`make build VERSION=v0.1.0` 同样输出 0.1.0。
+# override 让命令行传入的 VERSION 同样去掉前缀（make build VERSION=v0.1.0 → 0.1.0）。
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null)
 override VERSION := $(patsubst v%,%,$(VERSION))
 
